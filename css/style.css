@@ -1,12 +1,12 @@
-﻿/* PALETA DE CORES & VARIÁVEIS GLOBAIS*/
+/* PALETA DE CORES & VARIÁVEIS GLOBAIS */
 :root {
     /* Escala de Tons Roxos */
-    --purple-100: #ede9fe; 
-    --purple-200: #ddd6fe; 
-    --purple-500: #8b5cf6; 
-    --purple-600: #7c3aed; 
-    --purple-700: #6d28d9; 
-    --purple-900: #2e1065; 
+    --purple-100: #ede9fe;
+    --purple-200: #ddd6fe;
+    --purple-500: #8b5cf6;
+    --purple-600: #7c3aed;
+    --purple-700: #6d28d9;
+    --purple-900: #2e1065;
 
     /* Cores de Ação / Tema */
     --color-primary: var(--purple-600);
@@ -16,14 +16,14 @@
     --color-secondary: #a855f7;
     --color-secondary-hover: #9333ea;
 
-    /* Neutros e Superfícies (com leve toque arroxeado moderno) */
+    /* Neutros e Superfícies */
     --color-bg: #f8f7ff;          /* Fundo da página */
     --color-surface: #ffffff;     /* Fundo de cards e containers */
     --color-border: #e9d5ff;      /* Borda suave */
     --color-text: #1e1b4b;        /* Texto principal escuro */
     --color-text-muted: #6b7280;  /* Texto secundário / legendas */
 
-    /* Cores dos Badges */
+    /* Cores dos Badges e Estados */
     --badge-city-bg: #cffafe;
     --badge-city-color: #0e7490;
     --badge-danger-bg: #fee2e2;
@@ -63,8 +63,16 @@ body {
     padding: 0;
 }
 
+/* Garante que o atributo nativo hidden sempre oculte o elemento */
+[hidden] {
+    display: none !important;
+}
+
+.site-header {
+    width: 100%;
+}
+
 /* Centralização de conteúdo para telas maiores */
-header,
 main {
     max-width: 1200px;
     margin: 0 auto;
@@ -76,8 +84,6 @@ main section {
     padding: 48px 0;
     border-bottom: 1px solid var(--purple-200);
 }
-
-
 
 /* Cabeçalho padrão de cada seção */
 .section-header {
@@ -107,12 +113,19 @@ main section {
     align-items: center;
 }
 
-header h1 {
+/* Cabeçalho e seções da página de Componentes (componentes.html) */
+.guide-header {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.guide-header h1 {
     color: var(--purple-900);
     margin-bottom: 8px;
 }
 
-header p {
+.guide-header p {
     color: var(--color-text-muted);
 }
 
@@ -134,7 +147,7 @@ header p {
     margin-bottom: 16px;
 }
 
-/*COMPONENTES SIMPLES*/
+/* COMPONENTES SIMPLES */
 
 /* 1. BOTÕES (.btn) */
 .btn {
@@ -142,17 +155,26 @@ header p {
     align-items: center;
     justify-content: center;
     padding: 10px 20px;
+    font-family: inherit;
     font-size: 14px;
     font-weight: 600;
     border-radius: var(--radius-medium);
-    border: none;
+    border: 2px solid transparent;
     cursor: pointer;
     text-decoration: none;
-    transition: background-color 0.2s, color 0.2s, transform 0.1s ease;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.1s ease;
 }
 
 .btn:active {
     transform: scale(0.97);
+}
+
+.btn:focus-visible,
+.navbar__link:focus-visible,
+.footer__link:focus-visible,
+.form-field__input:focus-visible {
+    outline: 3px solid var(--purple-700);
+    outline-offset: 2px;
 }
 
 .btn--primary {
@@ -182,6 +204,27 @@ header p {
     background-color: #991b1b;
 }
 
+/* Estados ativos de botões interativos */
+.btn--favorited {
+    background-color: var(--badge-success-bg);
+    color: var(--badge-success-color);
+    border-color: var(--badge-success-color);
+}
+
+.btn--favorited:hover {
+    background-color: #a7f3d0;
+}
+
+.btn--following {
+    background-color: var(--purple-900);
+    color: #ffffff;
+    border-color: var(--purple-900);
+}
+
+.btn--following:hover {
+    background-color: var(--purple-700);
+    border-color: var(--purple-700);
+}
 
 /* 2. BADGES (.badge) */
 .badge {
@@ -220,8 +263,7 @@ header p {
     color: var(--badge-warning-color);
 }
 
-
-/* 3. GRID E CAMPOS DE FORMULÁRIO (.form-field) */
+/* 3. CAMPOS DE FORMULÁRIO (.form-field) */
 .registration-form {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -229,6 +271,8 @@ header p {
     padding: 32px;
     width: 100%;
     max-width: 520px;
+    display: flex;
+    flex-direction: column;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
 }
 
@@ -252,12 +296,11 @@ header p {
     border-radius: var(--radius-medium);
     background-color: #ffffff;
     color: var(--color-text);
+    font-family: inherit;
     font-size: 14px;
-    outline: none;
     transition: border-color 0.2s, background-color 0.2s;
 }
 
-/* Estado interativo :focus (requisito obrigatório) */
 .form-field__input:focus {
     border-color: var(--color-primary);
     background-color: #faf5ff;
@@ -267,33 +310,83 @@ header p {
     color: #9ca3af;
 }
 
-
-/* 4. LINKS DE NAVEGAÇÃO (.nav-link) */
-.nav-link {
-    display: inline-block;
-    color: var(--purple-700);
-    text-decoration: none;
-    font-weight: 500;
-    padding: 8px 12px;
-    border-radius: var(--radius-small);
-    transition: background-color 0.2s, color 0.2s;
+.registration-form__actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
 }
 
-.nav-link:hover {
+/* 4. MENSAGENS DE FEEDBACK (.feedback-message) */
+.feedback-message {
+    padding: 12px 16px;
+    border-radius: var(--radius-medium);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    border: 1px solid transparent;
+}
+
+.feedback-message--info {
     background-color: var(--purple-100);
+    color: var(--purple-900);
+    border-color: var(--purple-200);
+}
+
+.feedback-message--warning {
+    background-color: var(--badge-warning-bg);
+    color: var(--badge-warning-color);
+    border-color: #fde68a;
+}
+
+.feedback-message--success {
+    background-color: var(--badge-success-bg);
+    color: var(--badge-success-color);
+    border-color: #a7f3d0;
+}
+
+/* 5. BARRA DE BUSCA E STATUS DO CATÁLOGO */
+.search-form {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    padding: 20px;
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.search-form__field {
+    flex: 1;
+    min-width: 220px;
+    margin-bottom: 0;
+}
+
+.search-form__actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.catalog__status {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.catalog__summary {
+    font-size: 14px;
+    font-weight: 600;
     color: var(--purple-900);
 }
 
-.nav-link:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
-}
-
-/* 5. CARD BASE (.card) */
-
+/* 6. CARDS (.card) */
 .card-container {
     display: flex;
     flex-wrap: wrap;
+    align-items: flex-start;
     gap: 24px;
     margin-top: 16px;
 }
@@ -306,11 +399,11 @@ header p {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    width: 260px;
+    width: 300px;
+    max-width: 100%;
     transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 
-/* Efeito interativo no card (:hover) */
 .card:hover {
     border-color: var(--purple-500);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
@@ -325,10 +418,23 @@ header p {
     background-color: var(--purple-100);
 }
 
+.card__badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
 .card__title {
     font-size: 18px;
     font-weight: 700;
     color: var(--purple-900);
+}
+
+.card__meta {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--purple-700);
 }
 
 .card__description {
@@ -337,13 +443,41 @@ header p {
     flex-grow: 1;
 }
 
-.card__button {
-    width: 100%;
-    margin-top: auto;
+.card__details {
+    background-color: var(--color-bg);
+    border: 1px solid var(--purple-200);
+    border-radius: var(--radius-medium);
+    padding: 12px;
+    font-size: 13px;
+    color: var(--color-text);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
 }
 
+.card__details-item {
+    line-height: 1.5;
+}
 
-/*PARTE 2: COMPONENTES COMPOSTOS*/
+.card__details-meta {
+    font-weight: 600;
+    color: var(--purple-900);
+}
+
+.card__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+    width: 100%;
+}
+
+.card__button {
+    width: 100%;
+}
+
+/* COMPONENTES COMPOSTOS */
 
 /* 1. NAVBAR (.navbar) */
 .navbar {
@@ -360,6 +494,7 @@ header p {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 16px;
 }
 
 .navbar__brand {
@@ -407,7 +542,6 @@ header p {
     align-items: center;
     gap: 12px;
 }
-
 
 /* 2. CABEÇALHO PRINCIPAL / HERO (.hero) */
 .hero {
@@ -467,9 +601,7 @@ header p {
     border: 2px solid var(--purple-200);
 }
 
-
 /* 3. CARDS ESPECÍFICOS */
-/* Card de Autor */
 .card--author {
     text-align: center;
     align-items: center;
@@ -483,34 +615,13 @@ header p {
     border: 3px solid var(--purple-200);
 }
 
-.card--author .card__button {
-    width: 100%;
-    margin-top: 6px;
+.card--author .card__badges {
+    justify-content: center;
 }
 
-/* Card de Música */
 .card--music {
     position: relative;
 }
-
-.card--music .badge {
-    align-self: flex-start;
-}
-
-
-/* 3. FORMULÁRIO (.registration-form) */
-.registration-form {
-    max-width: 520px;
-    display: flex;
-    flex-direction: column;
-}
-
-.registration-form__actions {
-    display: flex;
-    gap: 12px;
-    margin-top: 8px;
-}
-
 
 /* 4. RODAPÉ (.footer) */
 .footer {
@@ -557,13 +668,6 @@ header p {
     margin-bottom: 12px;
 }
 
-.footer__list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
 .footer__link {
     color: var(--purple-200);
     text-decoration: none;
@@ -574,6 +678,10 @@ header p {
 .footer__link:hover {
     color: #ffffff;
     text-decoration: underline;
+}
+
+.footer__link:focus-visible {
+    outline-color: #ffffff;
 }
 
 .footer__social-links {
@@ -595,3 +703,75 @@ header p {
     color: var(--purple-200);
 }
 
+/* RESPONSIVIDADE  */
+@media (max-width: 768px) {
+    .navbar__container {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 14px 16px;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+        padding: 20px 0;
+    }
+
+    .hero__content,
+    .hero__media {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .hero__title {
+        font-size: 28px;
+    }
+
+    .search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-form__field {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    main {
+        padding: 16px;
+    }
+
+    main section {
+        padding: 32px 0;
+    }
+
+    .section-title {
+        font-size: 22px;
+    }
+
+    .navbar__links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .card {
+        width: 100%;
+    }
+
+    .search-form__actions,
+    .registration-form__actions {
+        flex-direction: column;
+    }
+
+    .search-form__actions .btn,
+    .registration-form__actions .btn {
+        width: 100%;
+    }
+
+    .registration-form {
+        padding: 20px;
+    }
+}

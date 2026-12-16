@@ -1,32 +1,36 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GeekMusic</title>
+    <title>GeekMusic — Catálogo Interativo</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 <body>
-    <!-- Barra de Navegação -->
-    <nav class="navbar">
-        <div class="navbar__container">
-            <div class="navbar__brand">
-                <img class="navbar__logo" src="imagens/logo.png" alt="Logo GeekMusic">
-                <span class="navbar__title">GeekMusic</span>
-            </div>
+    <!-- Cabeçalho e Barra de Navegação -->
+    <header class="site-header">
+        <nav class="navbar" aria-label="Navegação principal">
+            <div class="navbar__container">
+                <div class="navbar__brand">
+                    <img class="navbar__logo" src="imagens/logo.png" alt="Logo GeekMusic">
+                    <span class="navbar__title">GeekMusic</span>
+                </div>
 
-            <div class="navbar__links">
-                <a class="navbar__link" href="#Hero">Início</a>
-                <a class="navbar__link" href="#Musicas-ouvidas">Músicas</a>
-                <a class="navbar__link" href="#Autores">Autores</a>
-                <a class="navbar__link" href="#Rodape">Sobre</a>
-            </div>
+                <div class="navbar__links">
+                    <a class="navbar__link" href="#Hero">Início</a>
+                    <a class="navbar__link" href="#Catalogo">Catálogo</a>
+                    <a class="navbar__link" href="#Autores">Autores</a>
+                    <a class="navbar__link" href="#Rodape">Sobre</a>
+                </div>
 
-            <div class="navbar__actions">
-                <a class="btn btn--primary" href="#Cadastro">Entrar</a>
+                <div class="navbar__actions">
+                    <a class="btn btn--primary" href="#Cadastro">Entrar</a>
+                </div>
             </div>
-        </div>
-    </nav>
+        </nav>
+    </header>
+
     <main>
         <!-- Seção Hero -->
         <section id="Hero" class="hero">
@@ -40,7 +44,7 @@
                 </p>
                 <div class="hero__actions">
                     <a class="btn btn--primary" href="#Cadastro">Participar</a>
-                    <a class="btn btn--secondary" href="#Musicas-ouvidas">Saber Mais</a>
+                    <a class="btn btn--secondary" href="#Catalogo">Explorar Catálogo</a>
                 </div>
             </div>
 
@@ -49,130 +53,130 @@
             </div>
         </section>
 
-        <!-- Músicas Mais Ouvidas -->
-        <section id="Musicas-ouvidas">
+        <!-- Catálogo Interativo de Músicas (Renderização Dinâmica + Busca + Detalhes + Favoritos) -->
+        <section id="Catalogo" class="catalog" aria-labelledby="titulo-catalogo">
             <div class="section-header">
-                <h2 class="section-title">Músicas Mais Ouvidas</h2>
-                <p class="section-subtitle">As faixas que estão dominando as paradas da comunidade geek.</p>
+                <h2 id="titulo-catalogo" class="section-title">Catálogo de Músicas Geek</h2>
+                <p class="section-subtitle">Pesquise por faixa, artista, anime ou categoria, expanda detalhes e favorite suas músicas preferidas.</p>
             </div>
-            <div class="card-container">
-                <div class="card card--music card--listen">
-                    <img class="card__image" src="imagens/Akatsuki.avif" alt="GeekMusic">
-                    <span class="badge badge--ranking">#1 Ranking</span>
-                    <h3 class="card__title">Rap da Akatsuki</h3>
-                    <p class="card__description">O rap que trouxe toda a fama que a cena tem hoje em dia, o primeiro hit de sucesso feito pelos 7Minutoz</p>
-                    <button class="btn btn--primary card__button">Ouvir</button>
+
+            <form id="form-busca" class="search-form" novalidate>
+                <div class="form-field search-form__field">
+                    <label class="form-field__label" for="campo-busca">Pesquisar por música, artista, anime ou categoria</label>
+                    <input
+                        class="form-field__input"
+                        type="search"
+                        id="campo-busca"
+                        name="busca"
+                        placeholder="Ex.: Akatsuki, M4rkim, Naruto, Lançamento..."
+                    >
                 </div>
-                <div class="card card--music card--listen">
-                    <img class="card__image" src="imagens/Rei dos Piratas.avif" alt="GeekMusic">
-                    <span class="badge badge--ranking">#2 Ranking</span>
-                    <h3 class="card__title">Rei dos Piratas</h3>
-                    <p class="card__description">Com o personagem Luffy, Enygma traz toda a emoção e espírito de aventura com essa incrível música de Monkey D. Luffy</p>
-                    <button class="btn btn--primary card__button">Ouvir</button>
+
+                <div class="search-form__actions">
+                    <button type="submit" class="btn btn--primary">Buscar</button>
+                    <button type="button" id="btn-mostrar-todas" class="btn btn--secondary">Mostrar todas</button>
                 </div>
-                <div class="card card--music card--listen">
-                    <img class="card__image" src="imagens/Sukuna Music.avif" alt="GeekMusic">
-                    <span class="badge badge--ranking">#3 Ranking</span>
-                    <h3 class="card__title">Sukuna - Rei das Maldições</h3>
-                    <p class="card__description">Com essa música, M4rkim aposenta mais um personagem icônico, sendo a VOZ do Rei das Maldições.</p>
-                    <button class="btn btn--primary card__button">Ouvir</button>
-                </div>
+            </form>
+
+            <div class="catalog__status">
+                <p id="resumo-catalogo" class="catalog__summary" aria-live="polite"></p>
+                <p id="mensagem-busca" class="feedback-message" role="status" aria-live="polite" hidden></p>
             </div>
+
+            <!-- Container preenchido dinamicamente pelo JavaScript -->
+            <div id="lista-musicas" class="card-container"></div>
         </section>
 
-        <!-- Músicas Recentes -->
-        <section id="Musicas-recentes">
+        <!-- Autores em Destaque -->
+        <section id="Autores" aria-labelledby="titulo-autores">
             <div class="section-header">
-                <h2 class="section-title">Lançamentos Recentes</h2>
-                <p class="section-subtitle">Fique por dentro das novidades, novas faixas e produções frescas.</p>
-            </div>
-            <div class="card-container">
-                <div class="card card--music card--recent">
-                    <img class="card__image" src="imagens/Circo dos Horrores 3 Banner.avif" alt="Lançamento">
-                    <h3 class="card__title">Circo dos Horrores 3</h3>
-                    <p class="card__description">A sequência da aclamada saga Circo dos Horrores, com Lucas ART, Gabriel Rodrigues, Anirap e outros.</p>
-                    <button class="btn btn--primary card__button">Saiba Mais</button>
-                </div>
-                <div class="card card--music card--recent">
-                    <img class="card__image" src="imagens/MVP Banner.avif" alt="Lançamento">
-                    <h3 class="card__title">MVP</h3>
-                    <p class="card__description">Representando os mestres da Liga NEL, Basara traz em sua música o ponto forte de cada um deles.</p>
-                    <button class="btn btn--primary card__button">Saiba Mais</button>
-                </div>
-                <div class="card card--music card--recent">
-                    <img class="card__image" src="imagens/Zanguetsu.avif" alt="Lançamento">
-                    <h3 class="card__title">Verdadeira Zangetsu</h3>
-                    <p class="card__description">M4rkim chega nesse novo som que é uma continuação de sua última de Ichigo Kurosaki, de Bleach.</p>
-                    <button class="btn btn--primary card__button">Saiba Mais</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Autores -->
-        <section id="Autores">
-            <div class="section-header">
-                <h2 class="section-title">Autores em Destaque</h2>
+                <h2 id="titulo-autores" class="section-title">Autores em Destaque</h2>
                 <p class="section-subtitle">Conheça os compositores e artistas que dão voz ao universo geek.</p>
             </div>
             <div class="card-container">
-                <div class="card card--author">
-                    <img class="card__image card__image--author" src="imagens/Player Tauz.jpeg" alt="Autor Geek">
-                    <span class="badge badge--ranking">O Original</span>
-                    <span class="badge badge--city">Bajé - RS</span>
+                <article class="card card--author">
+                    <img class="card__image card__image--author" src="imagens/Player Tauz.jpeg" alt="Foto de Player Tauz">
+                    <div class="card__badges">
+                        <span class="badge badge--ranking">O Original</span>
+                        <span class="badge badge--city">Bajé - RS</span>
+                    </div>
                     <h3 class="card__title">Player Tauz</h3>
-                    <button class="btn btn--primary card__button">Seguir</button>
-                    <button class="btn btn--secondary card__button">Saiba Mais</button>
-                </div>
-                <div class="card card--author">
-                    <img class="card__image card__image--author" src="imagens/Lucas ART.avif" alt="Autor Geek">
-                    <span class="badge badge--ranking">O Onipresente</span>
-                    <span class="badge badge--city">Praia Grande - SP</span>
+                    <div id="detalhes-autor-1" class="card__details" hidden>
+                        <p>Pioneiro do rap geek no Brasil, responsável por clássicos inspirados em Naruto, Dragon Ball e games.</p>
+                    </div>
+                    <div class="card__actions">
+                        <button type="button" class="btn btn--primary card__button" data-seguir aria-pressed="false">Seguir</button>
+                        <button type="button" class="btn btn--secondary card__button" data-autor-detalhes aria-expanded="false" aria-controls="detalhes-autor-1">Saiba Mais</button>
+                    </div>
+                </article>
+
+                <article class="card card--author">
+                    <img class="card__image card__image--author" src="imagens/Lucas ART.avif" alt="Foto de Lucas ART">
+                    <div class="card__badges">
+                        <span class="badge badge--ranking">O Onipresente</span>
+                        <span class="badge badge--city">Praia Grande - SP</span>
+                    </div>
                     <h3 class="card__title">Lucas ART</h3>
-                    <button class="btn btn--primary card__button">Seguir</button>
-                    <button class="btn btn--secondary card__button">Saiba Mais</button>
-                </div>
-                <div class="card card--author">
-                    <img class="card__image card__image--author" src="imagens/Anirap.jpeg" alt="Autor Geek">
-                    <span class="badge badge--ranking">Hater #1 do Neko</span>
-                    <span class="badge badge--city">Bahia - RN</span>
+                    <div id="detalhes-autor-2" class="card__details" hidden>
+                        <p>Conhecido pela versatilidade vocal e colaborações em sagas épicas da cena geek nacional.</p>
+                    </div>
+                    <div class="card__actions">
+                        <button type="button" class="btn btn--primary card__button" data-seguir aria-pressed="false">Seguir</button>
+                        <button type="button" class="btn btn--secondary card__button" data-autor-detalhes aria-expanded="false" aria-controls="detalhes-autor-2">Saiba Mais</button>
+                    </div>
+                </article>
+
+                <article class="card card--author">
+                    <img class="card__image card__image--author" src="imagens/Anirap.jpeg" alt="Foto de Anirap">
+                    <div class="card__badges">
+                        <span class="badge badge--ranking">Hater #1 do Neko</span>
+                        <span class="badge badge--city">Bahia - RN</span>
+                    </div>
                     <h3 class="card__title">Anirap</h3>
-                    <button class="btn btn--primary card__button">Seguir</button>
-                    <button class="btn btn--secondary card__button">Saiba Mais</button>
-                </div>
+                    <div id="detalhes-autor-3" class="card__details" hidden>
+                        <p>Destaque pela entrega intensa, letras marcantes e participações em grandes projetos coletivos.</p>
+                    </div>
+                    <div class="card__actions">
+                        <button type="button" class="btn btn--primary card__button" data-seguir aria-pressed="false">Seguir</button>
+                        <button type="button" class="btn btn--secondary card__button" data-autor-detalhes aria-expanded="false" aria-controls="detalhes-autor-3">Saiba Mais</button>
+                    </div>
+                </article>
             </div>
         </section>
 
-        <!-- Formulário -->
-        <section id="Cadastro">
+        <!-- Formulário de Cadastro -->
+        <section id="Cadastro" aria-labelledby="titulo-cadastro">
             <div class="section-header section-header--center">
-                <h2 class="section-title">Faça Parte da Comunidade</h2>
+                <h2 id="titulo-cadastro" class="section-title">Faça Parte da Comunidade</h2>
                 <p class="section-subtitle">Cadastre-se para divulgar suas produções ou acompanhar seus artistas favoritos.</p>
             </div>
-            <form class="registration-form">
+            <form id="form-cadastro" class="registration-form">
                 <div class="form-field">
                     <label class="form-field__label" for="form-nome">Nome Completo</label>
-                    <input class="form-field__input" type="text" id="form-nome" placeholder="Digite seu nome completo" required>
+                    <input class="form-field__input" type="text" id="form-nome" name="nome" placeholder="Digite seu nome completo" required>
                 </div>
 
                 <div class="form-field">
                     <label class="form-field__label" for="form-username">Nome de Usuário (Username)</label>
-                    <input class="form-field__input" type="text" id="form-username" placeholder="@seunomegeek" required>
+                    <input class="form-field__input" type="text" id="form-username" name="username" placeholder="@seunomegeek" required>
                 </div>
 
                 <div class="form-field">
                     <label class="form-field__label" for="form-email">E-mail</label>
-                    <input class="form-field__input" type="email" id="form-email" placeholder="seuemail@exemplo.com" required>
+                    <input class="form-field__input" type="email" id="form-email" name="email" placeholder="seuemail@exemplo.com" required>
                 </div>
 
                 <div class="form-field">
                     <label class="form-field__label" for="form-senha">Senha</label>
-                    <input class="form-field__input" type="password" id="form-senha" placeholder="Digite uma senha forte" required>
+                    <input class="form-field__input" type="password" id="form-senha" name="senha" placeholder="Digite uma senha forte" required>
                 </div>
 
                 <div class="form-field">
                     <label class="form-field__label" for="form-numero">Número de Celular</label>
-                    <input class="form-field__input" type="tel" id="form-numero" placeholder="(00) 00000-0000">
+                    <input class="form-field__input" type="tel" id="form-numero" name="numero" placeholder="(00) 00000-0000">
                 </div>
+
+                <p id="mensagem-cadastro" class="feedback-message" role="status" aria-live="polite" hidden></p>
 
                 <div class="registration-form__actions">
                     <button type="submit" class="btn btn--primary">Enviar</button>
@@ -182,28 +186,27 @@
         </section>
     </main>
 
-    <!-- O footer -->
+    <!-- Rodapé -->
     <footer id="Rodape" class="footer">
         <div class="footer__container">
-            <!-- Marca e Descrição -->
             <div class="footer__brand">
                 <img class="footer__logo" src="imagens/logo-white.png" alt="GeekMusic">
                 <p class="footer__description">
                     Divulgando e valorizando os talentos da música geek.
                 </p>
             </div>
-            <!-- Redes Sociais -->
+
             <div class="footer__social">
                 <h4 class="footer__title">Comunidade</h4>
                 <div class="footer__social-links">
-                    <a class="footer__link" href="#">Discord</a>
-                    <a class="footer__link" href="#">YouTube</a>
-                    <a class="footer__link" href="#">Instagram</a>
-                    <a class="footer__link" href="#">Spotify</a>
+                    <a class="footer__link" href="#Rodape">Discord</a>
+                    <a class="footer__link" href="#Rodape">YouTube</a>
+                    <a class="footer__link" href="#Rodape">Instagram</a>
+                    <a class="footer__link" href="#Rodape">Spotify</a>
                 </div>
             </div>
         </div>
-        <!-- Copyright -->
+
         <div class="footer__bottom">
             <p class="footer__copyright">&copy; 2026 GeekMusic. Todos os direitos reservados.</p>
         </div>

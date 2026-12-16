@@ -3,64 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biblioteca de Componentes</title>
+    <title>Biblioteca de Componentes — GeekMusic</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <header>
-        <h1>Biblioteca de Componentes — GeekMusic</h1>
-        <p>Catálogo base com a documentação dos componentes reutilizáveis (Padrão BEM).</p>
+    <header class="guide-header">
+        <h1>Biblioteca de Componentes — GeekMusic (Parte 2)</h1>
+        <p>Catálogo base com os componentes reutilizáveis da Parte 1 e os novos componentes interativos da Parte 2 (Padrão BEM).</p>
     </header>
 
     <main>
 
         <!-- =========================================================
-             PARTE 1: COMPONENTES SIMPLES (Mínimo de 5 exigidos)
-             Regra BEM:
-               - Bloco: .nome-do-bloco
-               - Modificador: .nome-do-bloco--variante
+             PARTE 1: COMPONENTES SIMPLES
         ========================================================= -->
 
         <!-- 1. BOTÕES (.btn) -->
         <section class="secao-guia">
             <h2>1. Botões (.btn)</h2>
-            <p>Componente base para ações do usuário com variantes de estilo.</p>
-            <button class="btn btn--primary">Botão Primário</button>
-            <button class="btn btn--secondary">Botão Secundário</button>
-            <button class="btn btn--danger">Cancelar / Perigo</button>
+            <p>Componente base para ações do usuário com variantes de estilo e foco visível (:focus-visible).</p>
+            <button type="button" class="btn btn--primary">Botão Primário</button>
+            <button type="button" class="btn btn--secondary">Botão Secundário</button>
+            <button type="button" class="btn btn--danger">Cancelar / Perigo</button>
         </section>
-
 
         <!-- 2. BADGES (.badge) -->
         <section class="secao-guia">
             <h2>2. Badges (.badge)</h2>
             <p>Marcadores visuais usados em cards e destaques.</p>
-            <span class="badge badge--city">Cidade</span>
+            <span class="badge badge--city">Categoria</span>
             <span class="badge badge--danger">Perigo</span>
-            <span class="badge badge--success">Sucesso</span>
-            <span class="badge badge--ranking">Ranking</span>
+            <span class="badge badge--success">Lançamento</span>
+            <span class="badge badge--ranking">#1 Ranking</span>
             <span class="badge badge--warning">Aviso</span>
         </section>
 
-
-        <!-- 3. CAMPOS DE FORMULÁRIO (.form-group / .form-field) -->
+        <!-- 3. CAMPOS DE FORMULÁRIO (.form-field) -->
         <section class="secao-guia">
-            <h2>3. Campos de Formulário</h2>
-            <p>Estrutura de label e input para formulários.</p>
+            <h2>3. Campos de Formulário (.form-field)</h2>
+            <p>Estrutura de label e input acessível para formulários.</p>
             <div class="form-field">
-                <label class="form-field__label" for="exemplo"></label>
-                <input class="form-field__input" type="text" id="exemplo" placeholder="Digite seu nome">
+                <label class="form-field__label" for="exemplo-campo">Nome completo</label>
+                <input class="form-field__input" type="text" id="exemplo-campo" placeholder="Digite seu nome">
             </div>
-
         </section>
 
-        <!-- 4. LINK DE NAVEGAÇÃO (.nav-link) -->
+        <!-- 4. LINKS DE NAVEGAÇÃO (.navbar__link) -->
         <section class="secao-guia">
-            <h2>4. Links de Navegação (.nav-link)</h2>
-            <p>Links estilizados com estados interativos (:hover / :focus).</p>
+            <h2>4. Links de Navegação (.navbar__link)</h2>
+            <p>Links estilizados com estados interativos (:hover / :focus-visible).</p>
             <a class="navbar__link" href="#">Início</a>
-            <a class="navbar__link" href="#">Músicas</a>
+            <a class="navbar__link" href="#">Catálogo</a>
             <a class="navbar__link" href="#">Autores</a>
             <a class="navbar__link" href="#">Sobre</a>
         </section>
@@ -68,44 +62,28 @@
         <!-- 5. CARD BASE (.card) -->
         <section class="secao-guia">
             <h2>5. Card Base (.card)</h2>
-            <p>Container genérico para apresentação de informações com borda/sombra.</p>
-            <section class="card-container">
-                <div class="card">
-                    <img class="card__image" src="imagens/logo.png" alt="GeekMusic">
-                    <h3 class="card__title">Card</h3>
-                    <p class="card__description">Descrição</p>
-                    <button class="btn btn--primary card__button">Botão</button>
-                </div>
-                <div class="card">
-                    <img class="card__image" src="imagens/logo.png" alt="GeekMusic">
-                    <h3 class="card__title">Card</h3>
-                    <p class="card__description">Descrição</p>
-                    <button class="btn btn--primary card__button">Botão</button>
-                </div>
-                <div class="card">
-                    <img class="card__image" src="imagens/logo.png" alt="GeekMusic">
-                    <h3 class="card__title">Card</h3>
-                    <p class="card__description">Descrição</p>
-                    <button class="btn btn--primary card__button">Botão</button>
-                </div>
-            </section>
-        </section>
-
-        <!-- 5. TÍTULO E SUBTÍTULO DAS SEÇÕES -->
-         <section class="secao-guia">
-         <div class="section-header">
-                <h2 class="section-title">Lançamentos Recentes</h2>
-                <p class="section-subtitle">Fique por dentro das novidades, novas faixas e produções frescas.</p>
+            <p>Container genérico para apresentação de informações em Flexbox com largura padrão de 300 px.</p>
+            <div class="card-container">
+                <article class="card">
+                    <img class="card__image" src="imagens/Akatsuki.avif" alt="Capa exemplo">
+                    <h3 class="card__title">Título do Card</h3>
+                    <p class="card__meta">Artista • Obra</p>
+                    <div class="card__actions">
+                        <button type="button" class="btn btn--primary card__button">Ação</button>
+                    </div>
+                </article>
             </div>
         </section>
 
-        <!-- 1. NAVBAR COMPOSTA (.navbar) -->
-        <section class="secao-guia">
-            <h2>1. Navbar Composta (.navbar)</h2>
-            <p>Combina logotipo, links de navegação e botão de ação.</p>
+        <!-- =========================================================
+             PARTE 2: COMPONENTES COMPOSTOS
+        ========================================================= -->
 
-            <!-- Estrutura da Navbar seguindo o Wireframe -->
-            <nav class="navbar">
+        <!-- 6. NAVBAR COMPOSTA (.navbar) -->
+        <section class="secao-guia">
+            <h2>6. Navbar Composta (.navbar)</h2>
+            <p>Combina logotipo, links de navegação e botão de ação.</p>
+            <nav class="navbar" aria-label="Exemplo de barra de navegação">
                 <div class="navbar__container">
                     <div class="navbar__brand">
                         <img class="navbar__logo" src="imagens/logo.png" alt="Logo GeekMusic">
@@ -114,7 +92,7 @@
 
                     <div class="navbar__links">
                         <a class="navbar__link" href="#">Início</a>
-                        <a class="navbar__link" href="#">Músicas</a>
+                        <a class="navbar__link" href="#">Catálogo</a>
                         <a class="navbar__link" href="#">Autores</a>
                         <a class="navbar__link" href="#">Sobre</a>
                     </div>
@@ -126,179 +104,81 @@
             </nav>
         </section>
 
-        <!-- 2. CABEÇALHO PRINCIPAL / HERO (.hero) -->
+        <!-- 7. SEÇÃO HERO (.hero) -->
         <section class="secao-guia">
-            <h2>2. Seção Hero (.hero)</h2>
+            <h2>7. Seção Hero (.hero)</h2>
             <p>Componente composto que combina badge, título, texto introdutório, botões de ação e mídia em Flexbox.</p>
-
-            <section class="hero">
+            <div class="hero">
                 <div class="hero__content">
                     <span class="badge badge--ranking">Comunidade Geek</span>
-                    <h1 class="hero__title">
-                        O universo da música geek em um só lugar
-                    </h1>
+                    <h3 class="hero__title">O universo da música geek em um só lugar</h3>
                     <p class="hero__description">
                         Dando visibilidade aos compositores, raps de animes e produções autorais de alta qualidade da nossa comunidade.
                     </p>
                     <div class="hero__actions">
                         <a class="btn btn--primary" href="#">Participar</a>
-                        <a class="btn btn--secondary" href="#">Saber Mais</a>
+                        <a class="btn btn--secondary" href="#">Explorar Catálogo</a>
                     </div>
                 </div>
 
                 <div class="hero__media">
                     <img class="hero__image" src="imagens/logo-cropped.png" alt="GeekMusic em destaque">
                 </div>
-            </section>
-        </section>
-
-
-        <!-- 2. CARD DE MÚSICAS MAIS OUVIDAS -->
-        <section class="secao-guia">
-            <h2>2. Card de Músicas Mais Ouvidas</h2>
-            <p>Combina imagem da capa, título, badge de ranking e botão de ação "Ouvir".</p>
-            <div class="card-container">
-                <div class="card card--music card--listen">
-                    <img class="card__image" src="imagens/logo.png" alt="GeekMusic">
-                    <span class="badge badge--ranking"></span>
-                    <h3 class="card__title">Música</h3>
-                    <p class="card__description">Descrição da música</p>
-                    <button class="btn btn--primary card__button">Ouvir</button>
-                </div>
-                <div class="card">
-                    <img class="card__image" src="imagens/logo.png" alt="GeekMusic">
-                    <span class="badge badge--ranking"></span>
-                    <h3 class="card__title">Música</h3>
-                    <p class="card__description">Descrição da música</p>
-                    <button class="btn btn--primary card__button">Ouvir</button>
-                </div>
-                <div class="card">
-                    <img class="card__image" src="imagens/logo.png" alt="GeekMusic">
-                    <span class="badge badge--ranking"></span>
-                    <h3 class="card__title">Música</h3>
-                    <p class="card__description">Descrição da música</p>
-                    <button class="btn btn--primary card__button">Ouvir</button>
-                </div>
-            </div>
-
-        </section>
-
-
-        <!-- 3. CARD DE MÚSICAS RECENTES -->
-        <section class="secao-guia">
-            <h2>3. Card de Músicas Recentes (Lançamentos)</h2>
-            <p>Combina imagem, título, descrição curta e botão "Saiba Mais".</p>
-            <section class="card-container">
-                <div class="card card--music card--recent">
-                    <img class="card__image" src="" alt="">
-                    <h3 class="card__title">Música</h3>
-                    <p class="card__description">Descrição da música</p>
-                    <button class="btn btn--primary card__button">Saiba Mais</button>
-                </div>
-                <div class="card card--music card--recent">
-                    <img class="card__image" src="" alt="">
-                    <h3 class="card__title">Música</h3>
-                    <p class="card__description">Descrição da música</p>
-                    <button class="btn btn--primary card__button">Saiba Mais</button>
-                </div>
-                <div class="card card--music card--recent">
-                    <img class="card__image" src="" alt="">
-                    <h3 class="card__title">Música</h3>
-                    <p class="card__description">Descrição da música</p>
-                    <button class="btn btn--primary card__button">Saiba Mais</button>
-                </div>
-            </section>
-
-        </section>
-
-
-        <!-- 4. CARD DE AUTORES EM DESTAQUE -->
-        <section class="secao-guia">
-            <h2>4. Card de Autores em Destaque</h2>
-            <p>Combina foto do autor, nome, badges (ranking e cidade) e botão "Seguir".</p>
-            <div class="card-container">
-                <div class="card card--author">
-                    <img class="card__image card__image--author card--emphasis" src="imagens/logo.png" alt="GeekMusic">
-                    <span class="badge badge--ranking"></span>
-                    <span class="badge badge--city"></span>
-                    <h3 class="card__title">Música</h3>
-                    <button class="btn btn--primary card__button">Seguir</button>
-                    <button class="btn btn--primary card__button">Saiba Mais</button>
-                </div>
-                <div class="card card--author">
-                    <img class="card__image" src="imagens/logo.png" alt="GeekMusic">
-                    <span class="badge badge--ranking"></span>
-                    <span class="badge badge--city"></span>
-                    <h3 class="card__title">Música</h3>
-                    <button class="btn btn--primary card__button">Seguir</button>
-                    <button class="btn btn--primary card__button">Saiba Mais</button>
-                </div>
-                <div class="card card--author">
-                    <img class="card__image" src="imagens/logo.png" alt="GeekMusic">
-                    <span class="badge badge--ranking"></span>
-                    <span class="badge badge--city"></span>
-                    <h3 class="card__title">Música</h3>
-                    <button class="btn btn--primary card__button">Seguir</button>
-                    <button class="btn btn--primary card__button">Saiba Mais</button>
-                </div>
             </div>
         </section>
 
-
-        <!-- 5. FORMULÁRIO DE INSCRIÇÃO COMPOSTO -->
+        <!-- 8. CARD DE AUTORES (.card--author) -->
         <section class="secao-guia">
-            <h2>5. Formulário de Inscrição (.registration-form)</h2>
-            <p>Combina múltiplos campos de formulário e botões de ação (Enviar / Cancelar).</p>
+            <h2>8. Card de Autores em Destaque (.card--author)</h2>
+            <p>Combina foto circular do autor, badges, painel expansível e ações.</p>
+            <div class="card-container">
+                <article class="card card--author">
+                    <img class="card__image card__image--author" src="imagens/Player Tauz.jpeg" alt="Foto de Player Tauz">
+                    <div class="card__badges">
+                        <span class="badge badge--ranking">O Original</span>
+                        <span class="badge badge--city">Bajé - RS</span>
+                    </div>
+                    <h3 class="card__title">Player Tauz</h3>
+                    <div class="card__actions">
+                        <button type="button" class="btn btn--primary card__button">Seguir</button>
+                        <button type="button" class="btn btn--secondary card__button">Saiba Mais</button>
+                    </div>
+                </article>
+            </div>
+        </section>
 
+        <!-- 9. FORMULÁRIO DE INSCRIÇÃO (.registration-form) -->
+        <section class="secao-guia">
+            <h2>9. Formulário de Inscrição (.registration-form)</h2>
+            <p>Combina múltiplos campos de formulário e botões de ação.</p>
             <form class="registration-form">
                 <div class="form-field">
-                    <label class="form-field__label" for="form-nome">Nome Completo</label>
-                    <input class="form-field__input" type="text" id="form-nome" placeholder="Digite seu nome completo" required>
+                    <label class="form-field__label" for="guia-nome">Nome Completo</label>
+                    <input class="form-field__input" type="text" id="guia-nome" placeholder="Digite seu nome completo">
                 </div>
 
                 <div class="form-field">
-                    <label class="form-field__label" for="form-username">Nome de Usuário (Username)</label>
-                    <input class="form-field__input" type="text" id="form-username" placeholder="@seunomegeek" required>
-                </div>
-
-                <div class="form-field">
-                    <label class="form-field__label" for="form-email">E-mail</label>
-                    <input class="form-field__input" type="email" id="form-email" placeholder="seuemail@exemplo.com" required>
-                </div>
-
-                <div class="form-field">
-                    <label class="form-field__label" for="form-senha">Senha</label>
-                    <input class="form-field__input" type="password" id="form-senha" placeholder="Digite uma senha forte" required>
-                </div>
-
-                <div class="form-field">
-                    <label class="form-field__label" for="form-numero">Número de Celular</label>
-                    <input class="form-field__input" type="tel" id="form-numero" placeholder="(00) 00000-0000">
+                    <label class="form-field__label" for="guia-email">E-mail</label>
+                    <input class="form-field__input" type="email" id="guia-email" placeholder="seuemail@exemplo.com">
                 </div>
 
                 <div class="registration-form__actions">
-                    <button type="submit" class="btn btn--primary">Enviar</button>
-                    <button type="reset" class="btn btn--secondary">Cancelar</button>
+                    <button type="button" class="btn btn--primary">Enviar</button>
+                    <button type="button" class="btn btn--secondary">Cancelar</button>
                 </div>
             </form>
         </section>
 
-
-        <!-- 6. RODAPÉ COMPOSTO (.footer) -->
+        <!-- 10. RODAPÉ (.footer) -->
         <section class="secao-guia">
-            <h2>6. Rodapé (.footer)</h2>
-            <p>Componente composto contendo marca/logo, links de navegação, redes sociais e direitos autorais.</p>
-
+            <h2>10. Rodapé (.footer)</h2>
+            <p>Componente composto contendo marca/logo, links da comunidade e direitos autorais.</p>
             <footer class="footer">
                 <div class="footer__container">
-                    <!-- Marca e Descrição -->
                     <div class="footer__brand">
                         <img class="footer__logo" src="imagens/logo-white.png" alt="GeekMusic">
-                        <p class="footer__description">
-                            Divulgando e valorizando os talentos da música geek.
-                        </p>
+                        <p class="footer__description">Divulgando e valorizando os talentos da música geek.</p>
                     </div>
-                    <!-- Redes Sociais -->
                     <div class="footer__social">
                         <h4 class="footer__title">Comunidade</h4>
                         <div class="footer__social-links">
@@ -309,11 +189,72 @@
                         </div>
                     </div>
                 </div>
-                <!-- Copyright -->
                 <div class="footer__bottom">
                     <p class="footer__copyright">&copy; 2026 GeekMusic. Todos os direitos reservados.</p>
                 </div>
             </footer>
+        </section>
+
+        <!-- =========================================================
+             PARTE 3: NOVOS COMPONENTES DA PARTE 2 (INTERATIVOS)
+        ========================================================= -->
+
+        <!-- 11. BOTÕES DE ESTADO ATIVO (.btn--favorited / .btn--following) -->
+        <section class="secao-guia">
+            <h2>11. Botões de Estado Ativo (.btn--favorited / .btn--following)</h2>
+            <p>Variantes visuais que acompanham os estados <code>aria-pressed="true"</code> ao favoritar músicas ou seguir autores.</p>
+            <button type="button" class="btn btn--favorited" aria-pressed="true">Favoritada ★</button>
+            <button type="button" class="btn btn--following" aria-pressed="true">Seguindo ✓</button>
+        </section>
+
+        <!-- 12. MENSAGENS DE FEEDBACK (.feedback-message) -->
+        <section class="secao-guia">
+            <h2>12. Mensagens de Feedback (.feedback-message)</h2>
+            <p>Avisos dinâmicos exibidos na busca por texto e no envio do formulário de cadastro.</p>
+            <p class="feedback-message feedback-message--info">2 resultados encontrados para "M4rkim".</p>
+            <p class="feedback-message feedback-message--warning">Digite o nome de uma música, artista, anime ou categoria para pesquisar.</p>
+            <p class="feedback-message feedback-message--success">Cadastro recebido! Seja bem-vindo(a) ao GeekMusic.</p>
+        </section>
+
+        <!-- 13. BARRA DE BUSCA (.search-form) -->
+        <section class="secao-guia">
+            <h2>13. Barra de Busca (.search-form)</h2>
+            <p>Formulário com rótulo acessível, campo de pesquisa e botões de filtrar e restaurar lista.</p>
+            <form class="search-form">
+                <div class="form-field search-form__field">
+                    <label class="form-field__label" for="guia-busca">Pesquisar por música, artista, anime ou categoria</label>
+                    <input class="form-field__input" type="search" id="guia-busca" placeholder="Ex.: Akatsuki, M4rkim, Naruto...">
+                </div>
+                <div class="search-form__actions">
+                    <button type="button" class="btn btn--primary">Buscar</button>
+                    <button type="button" class="btn btn--secondary">Mostrar todas</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- 14. CARD DE MÚSICA INTERATIVO (.card--music com .card__details) -->
+        <section class="secao-guia">
+            <h2>14. Card de Música Interativo (.card--music)</h2>
+            <p>Demonstração visual do card dinâmico com badges, metadados, painel de detalhes expandido e ações.</p>
+            <div class="card-container">
+                <article class="card card--music">
+                    <img class="card__image" src="imagens/Akatsuki.avif" alt="Capa da música Rap da Akatsuki">
+                    <div class="card__badges">
+                        <span class="badge badge--ranking">#1 Ranking</span>
+                        <span class="badge badge--city">Mais Ouvida</span>
+                    </div>
+                    <h3 class="card__title">Rap da Akatsuki</h3>
+                    <p class="card__meta">7 Minutoz • Naruto</p>
+                    <div class="card__details">
+                        <p class="card__details-item card__details-meta">Ano: 2020 | Duração: 10:34</p>
+                        <p class="card__details-item">Clássico dos 7Minutoz reunindo os membros da Akatsuki em um dos maiores sucessos do rap geek nacional.</p>
+                    </div>
+                    <div class="card__actions">
+                        <button type="button" class="btn btn--favorited card__button" aria-pressed="true">Favoritada ★</button>
+                        <button type="button" class="btn btn--secondary card__button" aria-expanded="true">Ocultar detalhes</button>
+                    </div>
+                </article>
+            </div>
         </section>
 
     </main>

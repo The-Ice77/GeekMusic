@@ -1,62 +1,129 @@
-# 🎧 GeekMusic
+# GeekMusic — Interface Web Interativa (Parte 2)
 
-> O universo da música geek em um só lugar. Plataforma de divulgação para compositores, raps de animes e produções autorais de alta qualidade da comunidade.
+> Catálogo interativo de músicas geek desenvolvido com HTML semântico, CSS (metodologia BEM) e JavaScript puro para a disciplina **Design Web 1M**.
 
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](https://developer.mozilla.org/pt-BR/docs/Web/HTML)
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)](https://developer.mozilla.org/pt-BR/docs/Web/CSS)
-[![Metodologia BEM](https://img.shields.io/badge/BEM-Design%20System-orange?style=flat-square)](https://en.bem.info/)
-[![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-success?style=flat-square)]()
-
----
-
-## 🚀 Sobre o Projeto
-
-O **GeekMusic** é um portal web criado para dar visibilidade a artistas e fãs da cultura geek que produzem músicas temáticas, como raps de animes, trilhas sonoras e composições autorais. 
-
-O projeto foi construído com foco em fazer o código limpo e na adoção da **Metodologia BEM** no CSS para garantir alta manutenibilidade e escalabilidade do projeto.
+## Integrantes do Grupo
+- Davi Gomes Suassuna
+- João Victor Sales de Azevedo Silva
+- Jusdfran Medeiros Do Nascimento
+- Luis Felipe Torres Josue
 
 ---
 
-## 📁 Estrutura de Diretórios
+## Tema e Objetivo da Interface
+- **Tema:** Catálogo interativo de músicas e artistas da cena geek brasileira (raps de anime, trilhas e produções autorais).
+- **Objetivo:** Evoluir o portal **GeekMusic** aplicando JavaScript puro para gerenciar dados em um array de objetos, renderizar cards dinamicamente no DOM, realizar buscas por texto com tratamento de estados e controlar interações acessíveis (expansão de detalhes e marcação de favoritos/seguidores) mantendo coerência entre interface, estado e atributos ARIA.
 
-```text```
-the-ice77-geekmusic/
-├── README.md               # Documentação principal do repositório
-├── index.html              # Página principal (Landing Page)
-├── componentes.html        # Biblioteca de componentes e guia de estilo
+---
+
+## Funcionalidades Implementadas
+1. **Catálogo dinâmico (`js/script.js`):**
+   - Array de objetos `musicas` com 6 registros (`id`, `titulo`, `artista`, `anime`, `categoria`, `destaque`, `badgeTipo`, `ano`, `duracao`, `imagem`, `descricao`, `favorita`).
+   - Renderização dinâmica dos cards no container `#lista-musicas` via `criarCardMusica` e `renderizarMusicas`.
+   - Resumo em tempo real exibindo quantidade de músicas na tela e total de favoritas (`atualizarResumo`).
+2. **Busca por texto e tratamento de resultados:**
+   - Formulário acessível com `<label>`, campo de pesquisa (`#campo-busca`), botão **Buscar** e botão **Mostrar todas**.
+   - Filtro sem distinção de maiúsculas/minúsculas (`buscarMusicas`), pesquisando por título, artista, anime, categoria ou descrição.
+   - Orientação ao usuário quando o campo é enviado vazio.
+   - Mensagem informativa quando não há resultados encontrados, com opção de restaurar o catálogo completo via **Mostrar todas** (`mostrarTodas`).
+3. **Interações de estado e acessibilidade (ARIA):**
+   - **Expandir detalhes (`Ver detalhes` / `Ocultar detalhes`):** utiliza a função reutilizável `definirVisibilidade`, alternando a propriedade nativa `.hidden` do painel e sincronizando `aria-expanded` (`"true"` / `"false"`) e `aria-controls`.
+   - **Favoritar músicas (`Favoritar` / `Favoritada ★`):** alterna o estado `musica.favorita`, atualiza `aria-pressed`, aplica destaque visual (`.btn--favorited`) e recalcula o contador no resumo mesmo durante buscas filtradas.
+   - **Autores em Destaque:** botões **Seguir / Seguindo ✓** (`aria-pressed`) e **Saiba Mais / Ocultar** reutilizando `definirVisibilidade`.
+   - **Formulário de Cadastro:** validação e exibição de feedback em tela sem recarregar a página (`enviarCadastro` / `limparCadastro`).
+4. **Acessibilidade e Responsividade:**
+   - Navegação completa por teclado (`Tab`, `Enter`, `Espaço`) com foco visível (`:focus-visible`) em botões, links e campos.
+   - Layout com Flexbox (`flex-wrap`, cards compactos de `300 px`) adaptado para telas menores, incluindo largura de `320 px`.
+
+---
+
+## Componentes Reaproveitados da Parte 1
+Conforme permitido pelas diretrizes do projeto, foram reaproveitados e adaptados componentes visuais da primeira entrega do GeekMusic:
+- Paleta de cores em tons roxos e variáveis CSS globais (`:root` em `css/style.css`).
+- Metodologia **BEM** e componentes base: `.navbar`, `.hero`, `.card`, `.badge`, `.btn`, `.form-field`, `.registration-form` e `.footer`.
+- Acervo de imagens da pasta `imagens/` (logotipos, capas de músicas e fotos dos autores).
+
+---
+
+## Estrutura de Arquivos
+
+```text
+GeekMusic/
+├── README.md
+├── index.html
+├── componentes.html
 ├── css/
-│   └── style.css           # Estilos globais e componentes BEM
-└── docs/
-    ├── diario-de-bordo.md  # Registro de evolução e decisões do projeto
-    └── wireframe.md        # Especificações de layout e estrutura visual
+│   └── style.css
+├── docs/
+│   ├── diario-de-bordo.md
+│   ├── Documentação.md
+│   ├── Planejamento de Projeto.pdf
+│   ├── PROJETO.pdf
+│   └── wireframe.md
+├── js/
+│   └── script.js
+└── imagens/
+    ├── Akatsuki.avif
+    ├── Anirap.jpeg
+    ├── Circo dos Horrores 3 Banner.avif
+    ├── Lucas ART.avif
+    ├── MVP Banner.avif
+    ├── Player Tauz.jpeg
+    ├── Rei dos Piratas.avif
+    ├── Sukuna Music.avif
+    ├── Zanguetsu.avif
+    ├── logo-cropped.png
+    ├── logo-white-cropped.png
+    ├── logo-white.png
+    └── logo.png
+```
 
 ---
 
-## Principais Funcionalidades & Seções
-
-    Navbar Composta (.navbar): Menu de navegação responsivo com logotipo, links de ancoragem e botão de acesso rápido.
-
-    Seção "Hero" (.hero): Destaque principal da página com itens chamativos, badges informativos e elementos visuais em Flexbox.
-
-    Músicas Mais Ouvidas (.card--listen): Cards ranqueados exibindo as faixas de maior destaque.
-
-    Lançamentos Recentes (.card--recent): Vitrine de novidades musicais com descrições e botões de direcionamento.
-
-    Autores em Destaque (.card--author): Perfis de artistas parceiros com tags de localização e ranking.
-
-    Formulário de Inscrição (.registration-form): Cadastro interativo para novos membros e criadores.
-
-    Rodapé (.footer): Links para redes sociais da comunidade (Discord, YouTube, Instagram, Spotify) e créditos.
+## Instruções para Executar o Projeto
+1. Abra a pasta do projeto (`GeekMusic/`) no editor de código ou terminal.
+2. Abra o arquivo `index.html` diretamente no navegador ou utilize uma extensão como o **Live Server** no VS Code (ou um servidor local, como `python -m http.server`).
+3. Para visualizar o catálogo atualizado de componentes reutilizáveis e interativos, abra `componentes.html`.
+4. Não há dependências externas, backend ou banco de dados; todo o funcionamento ocorre no navegador com HTML, CSS e JavaScript puro.
 
 ---
 
-## 🛠️ Como Executar o Projeto
-    Clone o repositório para a sua máquina:
+## Divisão de Responsabilidades e Contribuições Individuais
+*(Sugestão de divisão para revisão do grupo e apresentação em vídeo — ajustem conforme a divisão final da equipe antes do envio)*
 
-    git clone [https://github.com/seu-usuario/the-ice77-geekmusic.git](https://github.com/seu-usuario/the-ice77-geekmusic.git)
+- **Davi Gomes Suassuna:** Estruturação semântica do `index.html`, modelagem do array de objetos `musicas` e validação de rótulos/atributos ARIA.
+- **João Victor Sales de Azevedo Silva:** Organização do `css/style.css` (Flexbox responsivo, `:focus-visible`, estados `.btn--favorited`/`.btn--following`), atualização de `componentes.html` e integração da renderização dinâmica (`criarCardMusica` e `renderizarMusicas`).
+- **Jusdfran Medeiros Do Nascimento:** Implementação da lógica de busca por texto (`buscarMusicas` e `mostrarTodas`) e mensagens de feedback ao usuário (`exibirMensagem` e `limparMensagem`).
+- **Luis Felipe Torres Josue:** Implementação do controle de estado e acessibilidade (`definirVisibilidade`, `alternarFavorita`, `configurarAutores` e `enviarCadastro`) e testes de teclado/responsividade.
 
-    Abra a pasta do projeto no seu editor de código preferido (ex: VS Code).
+---
 
-    Abra o arquivo index.html diretamente no seu navegador ou utilize uma extensão como o Live Server para visualizar o site em tempo real.
+## Checklist dos Testes Realizados
+- [x] Carregamento inicial renderiza dinamicamente as 6 músicas do array e exibe o resumo `Exibindo 6 de 6 músicas • 0 favoritadas`.
+- [x] Busca com termo válido (ex.: `M4rkim`) filtra os cards corretamente e informa a quantidade encontrada.
+- [x] Busca com campo vazio orienta o usuário a digitar um termo sem quebrar a listagem.
+- [x] Busca sem resultados exibe aviso claro e permite restaurar a lista completa ao clicar em **Mostrar todas**.
+- [x] Botão **Ver detalhes / Ocultar detalhes** abre e fecha o painel mantendo `hidden` e `aria-expanded` sincronizados.
+- [x] Botão **Favoritar / Favoritada ★** atualiza `aria-pressed`, visual do botão e contador de favoritas (inclusive ao restaurar busca).
+- [x] Seção **Autores em Destaque** alterna estados de **Seguir** e **Saiba Mais** corretamente.
+- [x] Formulário de cadastro exibe feedback sem recarregar a página.
+- [x] Navegação por teclado (`Tab`, `Enter`, `Espaço`) com foco visível funcionando em todos os controles.
+- [x] Layout verificado em `320 px` de largura sem quebra ou barra de rolagem horizontal.
+- [x] Console do navegador sem erros durante o carregamento e as interações.
 
-    Para visualizar a vitrine de componentes isolados, acesse o arquivo componentes.html.
+---
+
+## Registro do Uso de IA
+- **Ferramenta utilizada:** Assistente de IA (Google Antigravity / Gemini).
+- **Como foi utilizada:**
+  - **Aconselhamento de escopo:** orientação sobre como expandir o projeto anterior do GeekMusic para atender às diretrizes da Parte 2 de forma compatível com o conteúdo ensinado em aula e com a capacidade do grupo.
+  - **Apoio no desenvolvimento em JavaScript:** auxílio na estruturação do código em funções nomeadas, registro de eventos com `addEventListener`, controle de estado e coerência com atributos ARIA.
+  - **Organização do projeto:** apoio na organização das pastas e arquivos do projeto (`css/`, `js/`, `docs/`, `imagens/`).
+  - **Rodada de testes:** auxílio na verificação das interações da interface (busca, expansão de detalhes, favoritos, acessibilidade por teclado e responsividade em `320 px`).
+- **Responsabilidade do grupo:** Todo o código HTML, CSS e JavaScript foi revisado, compreendido, adaptado e testado pelos integrantes para apresentação e entrega final.
+
+---
+
+## Link da Apresentação em Vídeo
+> **[INSERIR AQUI O LINK PÚBLICO DO VÍDEO ANTES DA ENTREGA FINAL (até 18/12/2026)]**  
+> *Lembrete: verificar se o link está acessível ao professor sem necessidade de solicitar permissão.*
