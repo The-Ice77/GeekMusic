@@ -126,4 +126,3 @@ GeekMusic/
 
 ## Link da Apresentação em Vídeo
 > https://drive.google.com/file/d/1E-J15la_SIvLkolwfi7mdii1wLxYHors/view?usp=drivesdk  
-> *Lembrete: verificar se o link está acessível ao professor sem necessidade de solicitar permissão.*
