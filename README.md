@@ -125,5 +125,5 @@ GeekMusic/
 ---
 
 ## Link da Apresentação em Vídeo
-> **[INSERIR AQUI O LINK PÚBLICO DO VÍDEO ANTES DA ENTREGA FINAL (até 18/12/2026)]**  
+> https://drive.google.com/file/d/1E-J15la_SIvLkolwfi7mdii1wLxYHors/view?usp=drivesdk  
 > *Lembrete: verificar se o link está acessível ao professor sem necessidade de solicitar permissão.*
