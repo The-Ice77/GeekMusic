@@ -9,7 +9,7 @@
   * Jusdfran Medeiros Do Nascimento
   * João Victor Sales de Azevedo Silva
 * **Repositório:** [https://github.com/The-Ice77/GeekMusic.git](https://github.com/The-Ice77/GeekMusic.git)
-
+* **Video Apresentativo:** [https://github.com/The-Ice77/GeekMusic.git](https://github.com/The-Ice77/GeekMusic.git](https://drive.google.com/file/d/1E-J15la_SIvLkolwfi7mdii1wLxYHors/view?usp=sharing)
 ---
 
 ## 📋 Registro de Atividades e Uso de IA (Modelo Oficial)
